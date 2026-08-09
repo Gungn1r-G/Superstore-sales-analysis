@@ -4,16 +4,16 @@ Data cleaning + SQL + Python analysis on a ~51,000-row global retail sales datas
 
 ## Key Findings
 
-1. **Discounting above 20% is unprofitable.** Orders with no discount run a 25.3% profit margin. Once discount passes 20%, margin goes negative — orders discounted 40%+ lose an average of $90 each.
-2. **Tables (Furniture) is the only sub-category losing money overall** — down $64K on $757K of sales, driven by a 29% average discount.
-3. **Southeast Asia is the weakest region by margin** (2.0%) despite meaningful sales volume, while Canada — the smallest market — has the best margin (26.6%).
+1. **Discounting above 20% is unprofitable.** Orders with no discount run a 25.3% profit margin. Once discount passes 20%, margin goes negative orders discounted 40%+ lose an average of $90 each.
+2. **Tables (Furniture) is the only sub-category losing money overall** down $64K on $757K of sales, driven by a 29% average discount.
+3. **Southeast Asia is the weakest region by margin** (2.0%) despite meaningful sales volume, while Canada the smallest market — has the best margin (26.6%).
 4. **The business grew every year from 2011-2014** in sales, profit, and order volume.
 
 ## Data Quality Issues Found & Fixed
 
 The raw export had real problems, not just formatting:
-- A junk column (`ji_lu-shu`) with a constant value across all rows — dropped.
-- `Order Date` and `Ship Date` were corrupted — every row read the literal string `'00:00.0'`. Rather than fabricate dates, I verified the existing `Year` column against the year embedded in `Order ID` (0 mismatches across 51,290 rows) and used `Year` for all time-based analysis instead.
+- A junk column (`ji_lu-shu`) with a constant value across all rows dropped.
+- `Order Date` and `Ship Date` were corrupted every row read the literal string `'00:00.0'`. Rather than fabricate dates, I verified the existing `Year` column against the year embedded in `Order ID` (0 mismatches across 51,290 rows) and used `Year` for all time-based analysis instead.
 - Column names standardized to snake_case for SQL.
 
 Full logic: [`scripts/clean_data.py`](scripts/clean_data.py)
@@ -72,7 +72,7 @@ Python (pandas, matplotlib), SQL (SQLite), Jupyter Notebook
 
 ## Dataset
 
-Global Superstore — a publicly available retail sales dataset (sourced from Kaggle). *Add the exact Kaggle listing URL you downloaded it from here.*
+Global Superstore a publicly available retail sales dataset (sourced from Kaggle). *https://www.kaggle.com/datasets/abbas829/global-superstore-sales-dataset/code*
 
 ## Power BI Dashboard
 
