@@ -6,7 +6,7 @@ Data cleaning + SQL + Python analysis on a ~51,000-row global retail sales datas
 
 1. **Discounting above 20% is unprofitable.** Orders with no discount run a 25.3% profit margin. Once discount passes 20%, margin goes negative orders discounted 40%+ lose an average of $90 each.
 2. **Tables (Furniture) is the only sub-category losing money overall** down $64K on $757K of sales, driven by a 29% average discount.
-3. **Southeast Asia is the weakest region by margin** (2.0%) despite meaningful sales volume, while Canada the smallest market — has the best margin (26.6%).
+3. **Southeast Asia is the weakest region by margin** (2.0%) despite meaningful sales volume, while Canada the smallest market has the best margin (26.6%).
 4. **The business grew every year from 2011-2014** in sales, profit, and order volume.
 
 ## Data Quality Issues Found & Fixed
